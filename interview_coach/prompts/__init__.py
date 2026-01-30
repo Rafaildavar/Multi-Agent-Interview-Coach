@@ -1,0 +1,15 @@
+"""Interview Coach Prompts."""
+
+from .templates import (
+    OBSERVER_SYSTEM_PROMPT,
+    INTERVIEWER_SYSTEM_PROMPT,
+    GREETING_PROMPT,
+    FEEDBACK_SYSTEM_PROMPT,
+)
+
+__all__ = [
+    "OBSERVER_SYSTEM_PROMPT",
+    "INTERVIEWER_SYSTEM_PROMPT",
+    "GREETING_PROMPT",
+    "FEEDBACK_SYSTEM_PROMPT",
+]

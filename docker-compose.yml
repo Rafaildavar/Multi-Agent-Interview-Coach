@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  interview-coach:
+    build: .
+    container_name: interview-coach
+    ports:
+      - "8501:8501"
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
+      - MISTRAL_MODEL=${MISTRAL_MODEL:-mistral-small-latest}
+      - MAX_TURNS=${MAX_TURNS:-15}
+      - DEFAULT_DIFFICULTY=${DEFAULT_DIFFICULTY:-2}
+    volumes:
+      - ./logs:/app/logs
+      - ./.chroma_db_small:/app/.chroma_db_small
+      - ./knowledge_base:/app/knowledge_base
+    restart: unless-stopped
+
